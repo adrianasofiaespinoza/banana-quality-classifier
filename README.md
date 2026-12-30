@@ -5,6 +5,8 @@
 Predicts the commercial quality class (1 = extra, 4 = reject) of a banana tier from its color and
 size, with k-Nearest Neighbors and Random Forest, and lets you try the model in a Streamlit app.
 
+**Live demo:** https://banana-quality-classifier.streamlit.app/
+
 <p>
   <img src="docs/predict.png" alt="The app predicting the quality class of a new banana tier" width="49%">
   <img src="docs/data.png" alt="Charts of the number of tiers per class and finger length by class" width="49%">
