@@ -132,5 +132,5 @@ with tab_predict:
 
         votes_text = ', '.join(
             f'{int(round(v * k))} from class {int(c)}'
-            for c, v in zip(loaded_classifier.classes_, votes) if v > 0)
+            for c, v in zip(loaded_classifier.classes_, votes, strict=True) if v > 0)
         st.markdown(f'Of the {k} most similar bananas in the training data, there were {votes_text}.')
