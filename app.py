@@ -1,9 +1,14 @@
 # Streamlit web app for the "Banana Quality Classification" notebook (k-NN)
-import streamlit as st
+from pathlib import Path
+
 import joblib
-import pandas as pd
 import matplotlib.pyplot as plt
+import pandas as pd
 import seaborn as sns
+import streamlit as st
+
+# Files are looked up next to this script, so the app works from any working directory.
+HERE = Path(__file__).resolve().parent
 
 st.set_page_config(page_title='Banana quality', page_icon='🍌')
 sns.set_theme(style="whitegrid")
@@ -15,7 +20,7 @@ CLASS_NAMES = {
     4: 'Class 4 – Reject (the worst)',
 }
 
-saved = joblib.load('knn_banana_model.pkl')
+saved = joblib.load(HERE / 'knn_banana_model.pkl')
 scaler = saved['scaler']
 loaded_classifier = saved['model']
 k = loaded_classifier.n_neighbors
@@ -24,7 +29,7 @@ k = loaded_classifier.n_neighbors
 @st.cache_data
 def load_data():
     # Same preprocessing as the notebook: one row per banana tier
-    bananas = pd.read_csv('banana_features.csv')
+    bananas = pd.read_csv(HERE / 'banana_features.csv')
     df = (bananas.groupby('SampleID')
                  .agg(R=('R', 'mean'), G=('G', 'mean'), B=('B', 'mean'),
                       size=('size', 'first'), quality=('class', 'first'))
@@ -45,7 +50,7 @@ st.markdown(
     '(a *tier*, or *hand*, is a small bunch of bananas). We used those examples to train a '
     '**k-NN** model so it learns to do the same job as the expert.'
 )
-st.markdown('📂 Source code: [GitHub repository](https://github.com/adrianasofiaespinoza/Banana_quality)')
+st.markdown('📂 Source code: [GitHub repository](https://github.com/adrianasofiaespinoza/banana-quality-classifier)')
 
 st.subheader('The 4 quality classes')
 counts = y.value_counts().sort_index()
@@ -129,6 +134,3 @@ with tab_predict:
             f'{int(round(v * k))} from class {int(c)}'
             for c, v in zip(loaded_classifier.classes_, votes) if v > 0)
         st.markdown(f'Of the {k} most similar bananas in the training data, there were {votes_text}.')
-
-
-# streamlit run banana_inference.py
