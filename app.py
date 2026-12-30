@@ -79,7 +79,7 @@ with tab_data:
     )
 
     st.subheader('How many bananas are there in each class?')
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=(6, 3.2))
     sns.countplot(x='quality', hue='quality', data=df, palette='viridis', legend=False, ax=ax)
     ax.set_xlabel('Quality class (1 = extra, 4 = reject)')
     ax.set_ylabel('Number of banana tiers')
@@ -91,7 +91,7 @@ with tab_data:
     )
 
     st.subheader('Does the size change with the class?')
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=(6, 3.2))
     sns.boxplot(x='quality', y='size', hue='quality', data=df, palette='viridis', legend=False, ax=ax)
     ax.set_xlabel('Quality class (1 = extra, 4 = reject)')
     ax.set_ylabel('Finger length (mm)')
@@ -123,7 +123,7 @@ with tab_predict:
 
     features = pd.DataFrame({'R': [r], 'G': [g], 'B': [b], 'size': [size]})
 
-    if st.button('Predict quality'):
+    if st.button('Predict quality', type='primary'):
         features_scaled = scaler.transform(features)
         prediction = loaded_classifier.predict(features_scaled)[0]
         votes = loaded_classifier.predict_proba(features_scaled)[0]
